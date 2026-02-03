@@ -632,7 +632,10 @@ class SemanticAggregate(AggregateOp):
         assert all([field in field_answers for field in fields]), "Not all fields were generated!"
 
         # construct data record for the output
-        field, value = fields_to_generate[0], field_answers[fields_to_generate[0]][0]
+        field = fields_to_generate[0]
+        raw_value = field_answers[field]
+        # Handle case where generator returns None (e.g., on LLM error) instead of a list
+        value = raw_value[0] if raw_value is not None else None
         data_item = self.output_schema(**{field: value})
         dr = DataRecord.from_agg_parents(data_item, parent_records=candidates)
 

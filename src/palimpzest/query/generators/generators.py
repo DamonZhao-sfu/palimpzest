@@ -338,7 +338,7 @@ class Generator(Generic[ContextType, InputType]):
             field_answers = (
                 {"passed_operator": False}
                 if self.prompt_strategy.is_filter_prompt() or self.prompt_strategy.is_join_prompt()
-                else {field_name: None for field_name in fields}
+                else {field_name: [None] for field_name in fields}
             )
             reasoning = None
             generation_stats = GenerationStats(
@@ -417,11 +417,11 @@ class Generator(Generic[ContextType, InputType]):
             pass
 
         # parse field answers
-        field_answers = None 
+        field_answers = None
         if fields is not None and (self.prompt_strategy.is_filter_prompt() or self.prompt_strategy.is_join_prompt()):
             field_answers = {"passed_operator": False}
         elif fields is not None and not (self.prompt_strategy.is_filter_prompt() or self.prompt_strategy.is_join_prompt()):
-            field_answers = {field_name: None for field_name in fields}
+            field_answers = {field_name: [None] for field_name in fields}
         try:
             field_answers = self._parse_answer(completion_text, fields, json_output, **kwargs)
         except Exception as e:
