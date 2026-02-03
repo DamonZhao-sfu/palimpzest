@@ -4,6 +4,8 @@ import contextlib
 import time
 from typing import Any
 
+from pydantic import create_model
+
 from palimpzest.constants import (
     MODEL_CARDS,
     NAIVE_EST_NUM_GROUPS,
@@ -636,7 +638,15 @@ class SemanticAggregate(AggregateOp):
         raw_value = field_answers[field]
         # Handle case where generator returns None (e.g., on LLM error) instead of a list
         value = raw_value[0] if raw_value is not None else None
-        data_item = self.output_schema(**{field: value})
+
+        # Create a minimal schema with only the generated fields to avoid Pydantic validation errors
+        # when the output_schema contains additional required fields from the input schema
+        agg_field_definitions = {
+            f: (fields[f].annotation, fields[f])
+            for f in fields_to_generate
+        }
+        AggOutputSchema = create_model("AggOutputSchema", **agg_field_definitions)
+        data_item = AggOutputSchema(**{field: value})
         dr = DataRecord.from_agg_parents(data_item, parent_records=candidates)
 
         # create RecordOpStats object
