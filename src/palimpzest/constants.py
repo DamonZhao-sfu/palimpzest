@@ -38,6 +38,7 @@ class Model(str, Enum):
     GPT_4o_AUDIO_PREVIEW = "openai/gpt-4o-audio-preview"
     GPT_4o_MINI_AUDIO_PREVIEW = "openai/gpt-4o-mini-audio-preview"
     VLLM_QWEN_1_5_0_5B_CHAT = "hosted_vllm/qwen/Qwen1.5-0.5B-Chat"
+    VLLM_LLAVA_MISTRAL_7B = "hosted_vllm/llava-hf/llava-v1.6-mistral-7b-hf"
     # o1 = "o1-2024-12-17"
     TEXT_EMBEDDING_3_SMALL = "text-embedding-3-small"
     CLIP_VIT_B_32 = "clip-ViT-B-32"
@@ -102,6 +103,7 @@ class Model(str, Enum):
             Model.GPT_4o, Model.GPT_4o_MINI, Model.GPT_4_1, Model.GPT_4_1_MINI, Model.GPT_4_1_NANO, Model.o4_MINI, Model.GPT_5, Model.GPT_5_MINI, Model.GPT_5_NANO,
             Model.GEMINI_2_0_FLASH, Model.GEMINI_2_5_FLASH, Model.GEMINI_2_5_PRO,
             Model.GOOGLE_GEMINI_2_5_PRO, Model.GOOGLE_GEMINI_2_5_FLASH, Model.GOOGLE_GEMINI_2_5_FLASH_LITE,
+            Model.VLLM_LLAVA_MISTRAL_7B,
         ]
 
     def is_audio_model(self):
@@ -117,6 +119,7 @@ class Model(str, Enum):
             Model.GPT_4o, Model.GPT_4o_MINI, Model.GPT_4_1, Model.GPT_4_1_MINI, Model.GPT_4_1_NANO, Model.o4_MINI, Model.GPT_5, Model.GPT_5_MINI, Model.GPT_5_NANO,
             Model.GEMINI_2_0_FLASH, Model.GEMINI_2_5_FLASH, Model.GEMINI_2_5_PRO,
             Model.GOOGLE_GEMINI_2_5_PRO, Model.GOOGLE_GEMINI_2_5_FLASH, Model.GOOGLE_GEMINI_2_5_FLASH_LITE,
+            Model.VLLM_LLAVA_MISTRAL_7B,
         ]
 
     def is_text_audio_multimodal_model(self):
@@ -599,6 +602,15 @@ VLLM_QWEN_1_5_0_5B_CHAT_MODEL_CARD = {
     ##### Agg. Benchmark #####
     "overall": 30.0, # TODO: fill-in with a better estimate
 }
+VLLM_LLAVA_MISTRAL_7B_MODEL_CARD = {
+    ##### Cost in USD #####
+    "usd_per_input_token": 0.0 / 1e6,  # self-hosted, no API cost
+    "usd_per_output_token": 0.0 / 1e6,  # self-hosted, no API cost
+    ##### Time #####
+    "seconds_per_output_token": 0.0500,  # TODO: fill-in with a better estimate based on your hardware
+    ##### Agg. Benchmark #####
+    "overall": 45.0,  # TODO: fill-in with a better estimate; LLaVA-1.6 performs reasonably well on vision tasks
+}
 
 MODEL_CARDS = {
     Model.LLAMA3_2_3B.value: LLAMA3_2_3B_INSTRUCT_MODEL_CARD,
@@ -632,4 +644,5 @@ MODEL_CARDS = {
     Model.GOOGLE_GEMINI_2_5_PRO.value: GEMINI_2_5_PRO_MODEL_CARD,
     Model.LLAMA_4_MAVERICK.value: LLAMA_4_MAVERICK_MODEL_CARD,
     Model.VLLM_QWEN_1_5_0_5B_CHAT.value: VLLM_QWEN_1_5_0_5B_CHAT_MODEL_CARD,
+    Model.VLLM_LLAVA_MISTRAL_7B.value: VLLM_LLAVA_MISTRAL_7B_MODEL_CARD,
 }
